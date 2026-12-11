@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    @apply bg-sav-bg text-sav-text;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+  }
+
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .input-sav {
+    @apply w-full bg-sav-surface border border-sav-border rounded-xl px-4 py-3.5
+           text-sav-text placeholder:text-sav-text-muted
+           focus:outline-none focus:border-sav-gold focus:ring-1 focus:ring-sav-gold/40
+           transition-colors duration-150;
+  }
+
+  .btn-gold {
+    @apply w-full bg-sav-gold text-sav-bg font-bold rounded-xl py-4 text-base
+           active:scale-95 transition-all duration-150 disabled:opacity-50
+           disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+
+  .btn-outline {
+    @apply w-full border border-sav-border text-sav-text-secondary font-medium
+           rounded-xl py-4 text-base active:scale-95 transition-all duration-150
+           hover:border-sav-gold/40 hover:text-sav-text
+           flex items-center justify-center gap-2;
+  }
+
+  .card-role {
+    @apply flex flex-col items-center justify-center gap-3 p-6 rounded-2xl
+           border-2 border-sav-border bg-sav-surface cursor-pointer
+           active:scale-95 transition-all duration-200 select-none;
+  }
+
+  .label-sav {
+    @apply block text-sm font-medium text-sav-text-secondary mb-1.5;
+  }
+
+  .upload-zone {
+    @apply relative flex flex-col items-center justify-center gap-2
+           border-2 border-dashed border-sav-border rounded-2xl
+           bg-sav-surface min-h-36 cursor-pointer
+           active:border-sav-gold transition-colors duration-200;
+  }
+
+  .upload-zone-filled {
+    @apply border-sav-gold/40 bg-sav-gold/5;
+  }
+
+  .vehicle-btn {
+    @apply flex-1 flex flex-col items-center gap-2 py-5 rounded-2xl border-2
+           border-sav-border bg-sav-surface cursor-pointer
+           active:scale-95 transition-all duration-150 select-none;
+  }
+
+  .vehicle-btn-active {
+    @apply border-sav-gold bg-sav-gold/10 text-sav-gold;
+  }
+}

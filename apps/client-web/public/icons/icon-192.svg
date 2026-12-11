@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="40" fill="#0A0A0A"/>
+  <rect x="10" y="10" width="172" height="172" rx="32" fill="#141414"/>
+  <!-- Moto stylisée -->
+  <g transform="translate(96,88)">
+    <!-- Roue arrière -->
+    <circle cx="-28" cy="22" r="18" fill="none" stroke="#C8A04A" stroke-width="5"/>
+    <circle cx="-28" cy="22" r="5" fill="#C8A04A"/>
+    <!-- Roue avant -->
+    <circle cx="30" cy="22" r="18" fill="none" stroke="#C8A04A" stroke-width="5"/>
+    <circle cx="30" cy="22" r="5" fill="#C8A04A"/>
+    <!-- Cadre -->
+    <line x1="-14" y1="22" x2="6" y2="-8" stroke="#C8A04A" stroke-width="5" stroke-linecap="round"/>
+    <line x1="6" y1="-8" x2="16" y2="22" stroke="#C8A04A" stroke-width="5" stroke-linecap="round"/>
+    <line x1="6" y1="-8" x2="-14" y2="-8" stroke="#C8A04A" stroke-width="5" stroke-linecap="round"/>
+    <!-- Guidon -->
+    <line x1="16" y1="2" x2="34" y2="2" stroke="#C8A04A" stroke-width="5" stroke-linecap="round"/>
+    <!-- Siège -->
+    <line x1="-14" y1="-8" x2="6" y2="-8" stroke="#E2C47A" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- SAV GO text -->
+  <text x="96" y="156" font-size="18" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" fill="#C8A04A" letter-spacing="3">SAV GO</text>
+</svg>

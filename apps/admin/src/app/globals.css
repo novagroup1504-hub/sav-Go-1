@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --radius: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Scrollbar custom SAV GO */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A84C;
+}
+
+/* Sélection texte couleur or */
+::selection {
+  background-color: rgba(201, 168, 76, 0.3);
+  color: #FFFFFF;
+}
+
+@layer base {
+  body {
+    @apply bg-sav-bg text-sav-text antialiased;
+  }
+}
+
+@layer components {
+  .card-sav {
+    @apply bg-sav-surface border border-sav-border rounded-lg;
+  }
+
+  .btn-gold {
+    @apply bg-sav-gold hover:bg-sav-gold-light text-black font-semibold px-4 py-2 rounded-md transition-colors;
+  }
+
+  .btn-outline {
+    @apply border border-sav-border hover:border-sav-gold text-sav-text-secondary hover:text-sav-gold px-4 py-2 rounded-md transition-colors;
+  }
+
+  .input-sav {
+    @apply bg-sav-surface border border-sav-border rounded-md px-3 py-2 text-sav-text placeholder:text-sav-text-muted focus:outline-none focus:border-sav-gold transition-colors;
+  }
+
+  .stat-card {
+    @apply card-sav p-4 flex flex-col gap-1;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sav-text-secondary hover:text-sav-text hover:bg-sav-surface-2 transition-colors text-sm font-medium;
+  }
+
+  .nav-item-active {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-md text-sav-gold bg-sav-gold/10 text-sm font-medium;
+  }
+}

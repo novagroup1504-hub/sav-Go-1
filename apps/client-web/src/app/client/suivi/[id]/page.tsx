@@ -1,0 +1,312 @@
+'use client';
+
+import { useState } from 'react';
+import { Phone, MapPin, ChevronLeft, Package, Bike, ClipboardList, Rocket, CheckCircle } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { TrackingMap } from '@/components/TrackingMap';
+
+const STATUS_ICONS: Record<string, LucideIcon> = {
+  created: ClipboardList,
+  accepted: Bike,
+  collected: Package,
+  en_route: Rocket,
+  delivered: CheckCircle,
+};
+
+const STATUS_STEPS = [
+  { key: 'created',   label: 'Commande créée',                  done: true  },
+  { key: 'accepted',  label: 'Livreur en route vers la collecte', done: true  },
+  { key: 'collected', label: 'Colis collecté',                   done: true  },
+  { key: 'en_route',  label: 'En route vers le destinataire',    done: false, active: true },
+  { key: 'delivered', label: 'Livré',                            done: false },
+];
+
+const mockOrder = {
+  reference: 'SAV-20261204-0042',
+  pickup:    'Marché Central, Duékoué',
+  delivery:  'Cité CADOS, Duékoué',
+  destinataire:    'Bamba Seydou',
+  destinataireTel: '+225 05 11 22 33',
+  price: 1500,
+  eta: '18 min',
+  distance: '2,4 km',
+  courier: { name: 'Traoré Moussa', phone: '+225 07 55 66 77', vehicle: 'Yamaha FZ150 · Rouge' },
+};
+
+const PICKUP_POS   = { lat: 6.7472, lng: -7.3510 };
+const DELIVERY_POS = { lat: 6.7380, lng: -7.3420 };
+
+export default function SuiviPage() {
+  const [showMap, setShowMap] = useState(false);
+
+  /* ════════ VUE 1 : Écran principal avec moto ════════ */
+  if (!showMap) {
+    return (
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#0a0a14', minHeight: '100vh' }}>
+
+        {/* Header */}
+        <div style={{ padding: '48px 20px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <a href="/client" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#9ca3af', fontSize: 14, textDecoration: 'none' }}>
+            <ChevronLeft size={18} /> Retour
+          </a>
+          <span style={{
+            background: 'rgba(34,197,94,0.15)', border: '1px solid rgba(34,197,94,0.4)',
+            borderRadius: 20, padding: '5px 14px',
+            color: '#22c55e', fontSize: 11, fontWeight: 700,
+            display: 'flex', alignItems: 'center', gap: 6,
+          }}>
+            <span style={{ width: 6, height: 6, borderRadius: 3, background: '#22c55e', animation: 'pulse 2s infinite' }} />
+            En route
+          </span>
+        </div>
+
+        {/* Référence */}
+        <div style={{ padding: '0 20px 12px' }}>
+          <h1 style={{ color: 'white', fontSize: 20, fontWeight: 800, margin: 0 }}>Suivi de livraison</h1>
+          <p style={{ color: '#C8A04A', fontSize: 12, fontFamily: 'monospace', marginTop: 4 }}>{mockOrder.reference}</p>
+        </div>
+
+        {/* Carte moto */}
+        <div style={{ padding: '0 20px', marginBottom: 20 }}>
+          <div style={{
+            borderRadius: 20,
+            border: '1px solid rgba(200,160,74,0.25)',
+            position: 'relative', overflow: 'hidden',
+            backgroundImage: 'url(/images/motonoir.png)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center 40%',
+            minHeight: 280,
+          }}>
+            {/* Overlay */}
+            <div style={{
+              position: 'absolute', inset: 0,
+              background: 'linear-gradient(180deg, rgba(10,10,20,0.7) 0%, rgba(10,10,20,0.2) 35%, rgba(10,10,20,0.55) 65%, rgba(10,10,20,0.92) 100%)',
+            }} />
+
+            {/* Contenu */}
+            <div style={{ position: 'relative', zIndex: 1, padding: '20px 20px 18px', display: 'flex', flexDirection: 'column', minHeight: 280 }}>
+
+              {/* Badge */}
+              <div style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6, alignSelf: 'flex-start',
+                background: 'rgba(34,197,94,0.2)', border: '1px solid rgba(34,197,94,0.4)',
+                borderRadius: 20, padding: '5px 14px',
+                backdropFilter: 'blur(8px)',
+              }}>
+                <span style={{ width: 6, height: 6, borderRadius: 3, background: '#22c55e' }} />
+                <span style={{ color: '#22c55e', fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 1 }}>
+                  Livraison Express
+                </span>
+              </div>
+
+              {/* Titre */}
+              <h3 style={{
+                color: 'white', fontSize: 22, fontWeight: 800, margin: '12px 0 0', lineHeight: 1.3,
+                textShadow: '0 2px 8px rgba(0,0,0,0.6)',
+              }}>
+                Votre coursier est<br />en route
+              </h3>
+
+              <div style={{ flex: 1 }} />
+
+              {/* Pin + route */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 14 }}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="#22c55e" stroke="none">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                </svg>
+                <div style={{ flex: 1, height: 0, borderTop: '2px dashed rgba(200,160,74,0.5)' }} />
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(200,160,74,0.6)" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="3" fill="rgba(200,160,74,0.6)" />
+                </svg>
+              </div>
+
+              {/* ETA + Distance */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ color: '#9ca3af', fontSize: 13 }}>
+                  Arrivée estimée · <strong style={{ color: 'white' }}>{mockOrder.eta}</strong>
+                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="#22c55e" stroke="none">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                  </svg>
+                  <span style={{ color: 'white', fontSize: 13, fontWeight: 700 }}>{mockOrder.distance}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Livreur */}
+        <div style={{ padding: '0 20px', marginBottom: 16 }}>
+          <div style={{
+            background: '#141414', border: '1px solid #2a2a2a', borderRadius: 16, padding: 16,
+            display: 'flex', alignItems: 'center', gap: 12,
+          }}>
+            <div style={{
+              width: 48, height: 48, borderRadius: 24,
+              background: 'rgba(200,160,74,0.15)', border: '1px solid rgba(200,160,74,0.3)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 18, fontWeight: 800, color: '#C8A04A',
+            }}>
+              {mockOrder.courier.name.charAt(0)}
+            </div>
+            <div style={{ flex: 1 }}>
+              <p style={{ color: 'white', fontWeight: 600, fontSize: 15, margin: 0 }}>{mockOrder.courier.name}</p>
+              <p style={{ color: '#6b7280', fontSize: 12, margin: '2px 0 0' }}>{mockOrder.courier.vehicle}</p>
+            </div>
+            <a href={`tel:${mockOrder.courier.phone}`} style={{
+              width: 42, height: 42, borderRadius: 21,
+              background: 'rgba(200,160,74,0.1)', border: '1px solid rgba(200,160,74,0.3)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              textDecoration: 'none',
+            }}>
+              <Phone size={18} color="#C8A04A" />
+            </a>
+          </div>
+        </div>
+
+        {/* Boutons */}
+        <div style={{ padding: '0 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <button onClick={() => setShowMap(true)} style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+            background: 'linear-gradient(135deg, #C8A04A, #b8942f)',
+            color: '#0a0a14', fontWeight: 700, fontSize: 15,
+            padding: '16px 24px', borderRadius: 50,
+            border: 'none', cursor: 'pointer',
+            boxShadow: '0 4px 20px rgba(200,160,74,0.3)',
+          }}>
+            <MapPin size={20} />
+            Suivre en direct sur la carte
+          </button>
+
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 14,
+            background: 'rgba(200,160,74,0.05)',
+            border: '1px solid rgba(200,160,74,0.15)',
+            borderRadius: 16, padding: '14px 18px',
+          }}>
+            <div style={{ flex: 1 }}>
+              <p style={{ color: '#9ca3af', fontSize: 11, margin: 0 }}>Total à payer</p>
+              <p style={{ color: '#C8A04A', fontSize: 20, fontWeight: 900, margin: 0 }}>
+                {mockOrder.price.toLocaleString()} FCFA
+              </p>
+            </div>
+            <span style={{ color: '#6b7280', fontSize: 12 }}>Espèces</span>
+          </div>
+        </div>
+
+        <div style={{ height: 100 }} />
+        <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }`}</style>
+      </main>
+    );
+  }
+
+  /* ════════ VUE 2 : Carte de suivi en direct ════════ */
+  return (
+    <main className="flex-1 flex flex-col">
+      {/* Header */}
+      <div className="px-5 pt-14 pb-5 bg-gradient-to-b from-sav-surface to-sav-bg border-b border-sav-border">
+        <button onClick={() => setShowMap(false)} className="flex items-center gap-2 text-sav-text-muted text-sm mb-4 bg-transparent border-none cursor-pointer p-0">
+          <ChevronLeft size={16} /> Retour
+        </button>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-lg font-bold text-sav-text">Suivi en direct</h1>
+            <p className="text-sav-gold text-xs font-mono mt-0.5">{mockOrder.reference}</p>
+          </div>
+          <span className="bg-green-500/15 text-green-400 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+            En route
+          </span>
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+
+        {/* Carte */}
+        <TrackingMap
+          pickup={PICKUP_POS}
+          delivery={DELIVERY_POS}
+          courierName={mockOrder.courier.name}
+          eta="~8 min"
+        />
+
+        {/* Progression */}
+        <div className="bg-sav-surface border border-sav-border rounded-2xl p-4">
+          <h2 className="text-sm font-semibold text-sav-text mb-4">Progression</h2>
+          <div className="space-y-0">
+            {STATUS_STEPS.map((s, i) => (
+              <div key={s.key} className="flex gap-3">
+                <div className="flex flex-col items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 ${
+                    s.done   ? 'bg-green-500/20 border border-green-500/40' :
+                    s.active ? 'bg-sav-gold/20 border-2 border-sav-gold' :
+                               'bg-sav-surface-2 border border-sav-border'
+                  }`}>
+                    {(() => { const Icon = STATUS_ICONS[s.key] || Package; return s.done ? <CheckCircle size={14} className="text-green-400" /> : <Icon size={14} className={s.active ? 'text-sav-gold' : 'text-sav-text-muted'} />; })()}
+                  </div>
+                  {i < STATUS_STEPS.length - 1 && (
+                    <div className={`w-px flex-1 my-1 min-h-[20px] ${s.done ? 'bg-green-500/40' : 'bg-sav-border'}`} />
+                  )}
+                </div>
+                <div className={`pb-4 flex-1 ${i === STATUS_STEPS.length - 1 ? 'pb-0' : ''}`}>
+                  <p className={`text-sm font-medium ${s.active ? 'text-sav-gold' : s.done ? 'text-sav-text' : 'text-sav-text-muted'}`}>
+                    {s.label}
+                  </p>
+                  {s.active && (
+                    <p className="text-xs text-sav-text-muted mt-0.5 flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-sav-gold animate-pulse" />
+                      ~8 min estimé
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Livreur */}
+        <div className="bg-sav-surface border border-sav-border rounded-2xl p-4">
+          <h2 className="text-sm font-semibold text-sav-text mb-3">Votre livreur</h2>
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full bg-sav-gold/20 border border-sav-gold/30 flex items-center justify-center text-lg font-bold text-sav-gold">
+              {mockOrder.courier.name.charAt(0)}
+            </div>
+            <div className="flex-1">
+              <p className="font-semibold text-sav-text">{mockOrder.courier.name}</p>
+              <p className="text-xs text-sav-text-muted">{mockOrder.courier.vehicle}</p>
+            </div>
+            <a href={`tel:${mockOrder.courier.phone}`}
+              className="w-10 h-10 rounded-full bg-sav-gold/10 border border-sav-gold/30 flex items-center justify-center active:scale-95 transition-transform">
+              <Phone size={18} className="text-sav-gold" />
+            </a>
+          </div>
+        </div>
+
+        {/* Itinéraire */}
+        <div className="bg-sav-surface border border-sav-border rounded-2xl p-4 space-y-3">
+          <div className="flex gap-2 text-sm">
+            <MapPin size={15} className="text-green-400 mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs text-green-400 font-medium">COLLECTE</p>
+              <p className="text-sav-text">{mockOrder.pickup}</p>
+            </div>
+          </div>
+          <div className="flex gap-2 text-sm">
+            <MapPin size={15} className="text-sav-gold mt-0.5 shrink-0" />
+            <div>
+              <p className="text-xs text-sav-gold font-medium">LIVRAISON</p>
+              <p className="text-sav-text">{mockOrder.delivery}</p>
+              <p className="text-xs text-sav-text-muted">{mockOrder.destinataire}</p>
+            </div>
+          </div>
+          <div className="flex justify-between items-center pt-2 border-t border-sav-border">
+            <span className="text-sav-text-muted text-sm">Total à payer</span>
+            <span className="text-sav-gold font-bold">{mockOrder.price.toLocaleString()} FCFA</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
