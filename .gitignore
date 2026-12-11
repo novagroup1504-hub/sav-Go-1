@@ -69,3 +69,5 @@ packages/supabase/.env
 
 # Codemagic
 codemagic.yaml.local
+
+.next/

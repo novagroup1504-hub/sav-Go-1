@@ -2,10 +2,18 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Home, ClipboardList, Wallet, User } from 'lucide-react';
+import { ClipboardList, Wallet, User } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
-const TABS = [
-  { href: '/livreur', label: 'Accueil', icon: Home },
+type TabItem = {
+  href: string;
+  label: string;
+  icon?: LucideIcon;
+  logo?: boolean;
+};
+
+const TABS: TabItem[] = [
+  { href: '/livreur', label: 'Accueil', logo: true },
   { href: '/livreur/historique', label: 'Missions', icon: ClipboardList },
   { href: '/livreur/gains', label: 'Gains', icon: Wallet },
   { href: '/livreur/profil', label: 'Profil', icon: User },
@@ -21,7 +29,7 @@ export function BottomNavLivreur() {
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="flex w-full">
-          {TABS.map(({ href, label, icon: Icon }) => {
+          {TABS.map(({ href, label, icon: Icon, logo }) => {
             const active = pathname === href || (href !== '/livreur' && pathname.startsWith(href));
             return (
               <Link
@@ -37,13 +45,24 @@ export function BottomNavLivreur() {
                       style={{ animation: 'nav-pill-in 0.3s cubic-bezier(0.34,1.56,0.64,1) both' }}
                     />
                   )}
-                  <Icon
-                    size={22}
-                    strokeWidth={active ? 2.5 : 1.6}
-                    className={`transition-all duration-200 ${
-                      active ? 'text-sav-gold scale-110' : 'text-[#4a4a4a]'
-                    }`}
-                  />
+                  {logo ? (
+                    <img
+                      src="/images/logo.png"
+                      alt="Accueil"
+                      className={`w-[22px] h-[22px] object-contain transition-all duration-200 ${
+                        active ? 'scale-110 brightness-100' : 'brightness-[0.35]'
+                      }`}
+                      style={{ mixBlendMode: 'screen' }}
+                    />
+                  ) : Icon ? (
+                    <Icon
+                      size={22}
+                      strokeWidth={active ? 2.5 : 1.6}
+                      className={`transition-all duration-200 ${
+                        active ? 'text-sav-gold scale-110' : 'text-[#4a4a4a]'
+                      }`}
+                    />
+                  ) : null}
                 </div>
                 <span
                   className={`text-[10px] transition-colors duration-200 ${

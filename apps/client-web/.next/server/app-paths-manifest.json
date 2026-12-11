@@ -1,7 +1,0 @@
-{
-  "/connexion/page": "app/connexion/page.js",
-  "/livreur/mission/[id]/page": "app/livreur/mission/[id]/page.js",
-  "/client/page": "app/client/page.js",
-  "/client/suivi/[id]/page": "app/client/suivi/[id]/page.js",
-  "/client/commander/page": "app/client/commander/page.js"
-}
