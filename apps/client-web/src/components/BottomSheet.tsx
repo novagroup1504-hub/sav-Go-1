@@ -8,6 +8,7 @@ interface BottomSheetProps {
   initialSnap?: number;
   onSnapChange?: (index: number) => void;
   headerContent?: React.ReactNode;
+  zIndex?: number;
 }
 
 export function BottomSheet({
@@ -16,6 +17,7 @@ export function BottomSheet({
   initialSnap = 0,
   onSnapChange,
   headerContent,
+  zIndex = 40,
 }: BottomSheetProps) {
   const [snapIndex, setSnapIndex] = useState(initialSnap);
   const [isDragging, setIsDragging] = useState(false);
@@ -129,10 +131,11 @@ export function BottomSheet({
   return (
     <div
       ref={sheetRef}
-      className="fixed left-0 right-0 z-40 bottom-sheet-shadow"
+      className="fixed left-0 right-0 bottom-sheet-shadow"
       style={{
         top: 0,
         height: '100vh',
+        zIndex,
         transform: `translateY(${translateY}px)`,
         transition: isDragging ? 'none' : 'transform 0.35s cubic-bezier(0.32, 0.72, 0, 1)',
         willChange: 'transform',

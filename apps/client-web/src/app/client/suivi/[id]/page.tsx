@@ -205,7 +205,7 @@ export default function SuiviPage() {
 
   /* ════════ VUE 2 : Carte plein écran + Bottom Sheet ════════ */
   return (
-    <main className="fixed inset-0 bg-sav-bg">
+    <main className="fixed inset-0 bg-sav-bg z-[60]">
       {/* Full-screen map */}
       <TrackingMap
         fullScreen
@@ -217,7 +217,7 @@ export default function SuiviPage() {
       {/* Back button (floating) */}
       <button
         onClick={() => setShowMap(false)}
-        className="fixed top-12 left-4 z-30 flex items-center gap-2 bg-sav-bg/80 backdrop-blur-lg border border-white/[0.08] rounded-full px-4 py-2.5 active:scale-95 transition-transform"
+        className="fixed top-12 left-4 z-[80] flex items-center gap-2 bg-sav-bg/80 backdrop-blur-lg border border-white/[0.08] rounded-full px-4 py-2.5 active:scale-95 transition-transform"
         style={{ border: 'none', cursor: 'pointer' }}
       >
         <ChevronLeft size={16} className="text-sav-text" />
@@ -225,7 +225,7 @@ export default function SuiviPage() {
       </button>
 
       {/* Live badge (floating) */}
-      <div className="fixed top-12 right-4 z-30 bg-green-500/20 backdrop-blur-lg border border-green-500/30 rounded-full px-3.5 py-2 flex items-center gap-2">
+      <div className="fixed top-12 right-4 z-[80] bg-green-500/20 backdrop-blur-lg border border-green-500/30 rounded-full px-3.5 py-2 flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
         <span className="text-green-400 text-xs font-bold">EN DIRECT</span>
       </div>
@@ -234,6 +234,7 @@ export default function SuiviPage() {
       <BottomSheet
         snapPoints={[28, 60, 90]}
         initialSnap={0}
+        zIndex={70}
         headerContent={
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-sav-gold/15 border border-sav-gold/30 flex items-center justify-center text-base font-bold text-sav-gold shrink-0">

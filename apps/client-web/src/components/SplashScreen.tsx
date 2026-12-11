@@ -7,14 +7,12 @@ interface SplashScreenProps {
 }
 
 export function SplashScreen({ children }: SplashScreenProps) {
-  const [showSplash, setShowSplash] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return !sessionStorage.getItem('savgo_splash_shown');
-  });
+  const [showSplash, setShowSplash] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    if (!showSplash) return;
+    if (sessionStorage.getItem('savgo_splash_shown')) return;
+    setShowSplash(true);
 
     const timer = setTimeout(() => {
       setExiting(true);
@@ -25,7 +23,7 @@ export function SplashScreen({ children }: SplashScreenProps) {
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, [showSplash]);
+  }, []);
 
   return (
     <>
