@@ -1,10 +1,13 @@
+'use client';
+
 import { BottomNavClient } from '@/components/BottomNavClient';
+import { PageTransition } from '@/components/PageTransition';
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-dvh flex flex-col pb-20">
-      {children}
+    <>
+      <PageTransition>{children}</PageTransition>
       <BottomNavClient />
-    </div>
+    </>
   );
 }
