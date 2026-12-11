@@ -1,8 +1,8 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { Home, ClipboardList, Wallet, User } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 const TABS = [
   { href: '/livreur', label: 'Accueil', icon: Home },
@@ -15,27 +15,47 @@ export function BottomNavLivreur() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-sav-surface border-t border-sav-border">
-      <div className="flex w-full" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        {TABS.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || (href !== '/livreur' && pathname.startsWith(href));
-          return (
-            <a
-              key={href}
-              href={href}
-              className={cn(
-                'flex-1 flex flex-col items-center justify-center gap-1 py-3 transition-colors',
-                active ? 'text-sav-gold' : 'text-sav-text-muted'
-              )}
-              style={{ textDecoration: 'none' }}
-            >
-              <Icon size={22} strokeWidth={active ? 2.2 : 1.8} />
-              <span className={cn('text-xs', active ? 'font-semibold' : 'font-normal')}>
-                {label}
-              </span>
-            </a>
-          );
-        })}
+    <nav className="fixed bottom-0 left-0 right-0 z-50">
+      <div
+        className="bg-sav-surface/80 backdrop-blur-xl border-t border-white/[0.06]"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
+        <div className="flex w-full">
+          {TABS.map(({ href, label, icon: Icon }) => {
+            const active = pathname === href || (href !== '/livreur' && pathname.startsWith(href));
+            return (
+              <Link
+                key={href}
+                href={href}
+                className="flex-1 flex flex-col items-center justify-center gap-1 py-2.5 active:scale-90 transition-transform duration-150"
+                style={{ textDecoration: 'none' }}
+              >
+                <div className="relative flex flex-col items-center">
+                  {active && (
+                    <span
+                      className="absolute -top-1 w-1 h-1 rounded-full bg-sav-gold"
+                      style={{ animation: 'nav-pill-in 0.3s cubic-bezier(0.34,1.56,0.64,1) both' }}
+                    />
+                  )}
+                  <Icon
+                    size={22}
+                    strokeWidth={active ? 2.5 : 1.6}
+                    className={`transition-all duration-200 ${
+                      active ? 'text-sav-gold scale-110' : 'text-[#4a4a4a]'
+                    }`}
+                  />
+                </div>
+                <span
+                  className={`text-[10px] transition-colors duration-200 ${
+                    active ? 'text-sav-gold font-semibold' : 'text-[#4a4a4a] font-normal'
+                  }`}
+                >
+                  {label}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </nav>
   );
