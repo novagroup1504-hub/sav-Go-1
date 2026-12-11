@@ -18,15 +18,15 @@ const DARK_STYLE = [
 interface TrackingMapProps {
   pickup:   { lat: number; lng: number; label: string };
   delivery: { lat: number; lng: number; label: string };
-  // Position simulée du livreur (mise à jour en temps réel)
   courierPos?: { lat: number; lng: number };
   courierName?: string;
   eta?: string;
+  fullScreen?: boolean;
 }
 
 function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
 
-export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livreur', eta }: TrackingMapProps) {
+export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livreur', eta, fullScreen = false }: TrackingMapProps) {
   const mapRef        = useRef<HTMLDivElement>(null);
   const mapObj        = useRef<google.maps.Map | null>(null);
   const courierMarker = useRef<google.maps.Marker | null>(null);
@@ -47,7 +47,7 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
       mapTypeId: 'roadmap',
       styles: DARK_STYLE,
       disableDefaultUI: true,
-      gestureHandling: 'cooperative',
+      gestureHandling: fullScreen ? 'greedy' : 'cooperative',
       zoomControl: true,
     });
     mapObj.current = map;
@@ -174,6 +174,14 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
       cancelAnimationFrame(animFrame.current);
     };
   }, []);
+
+  if (fullScreen) {
+    return (
+      <div className="fixed inset-0 z-0">
+        <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full" style={{ height: 260 }}>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Phone, MapPin, ChevronLeft, Package, Bike, ClipboardList, Rocket, CheckCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { TrackingMap } from '@/components/TrackingMap';
+import { BottomSheet } from '@/components/BottomSheet';
 
 const STATUS_ICONS: Record<string, LucideIcon> = {
   created: ClipboardList,
@@ -202,111 +203,122 @@ export default function SuiviPage() {
     );
   }
 
-  /* ════════ VUE 2 : Carte de suivi en direct ════════ */
+  /* ════════ VUE 2 : Carte plein écran + Bottom Sheet ════════ */
   return (
-    <main className="flex-1 flex flex-col">
-      {/* Header */}
-      <div className="px-5 pt-14 pb-5 bg-gradient-to-b from-sav-surface to-sav-bg border-b border-sav-border">
-        <button onClick={() => setShowMap(false)} className="flex items-center gap-2 text-sav-text-muted text-sm mb-4 bg-transparent border-none cursor-pointer p-0">
-          <ChevronLeft size={16} /> Retour
-        </button>
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-lg font-bold text-sav-text">Suivi en direct</h1>
-            <p className="text-sav-gold text-xs font-mono mt-0.5">{mockOrder.reference}</p>
-          </div>
-          <span className="bg-green-500/15 text-green-400 text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            En route
-          </span>
-        </div>
+    <main className="fixed inset-0 bg-sav-bg">
+      {/* Full-screen map */}
+      <TrackingMap
+        fullScreen
+        pickup={{ ...PICKUP_POS, label: mockOrder.pickup }}
+        delivery={{ ...DELIVERY_POS, label: mockOrder.delivery }}
+        courierName={mockOrder.courier.name}
+      />
+
+      {/* Back button (floating) */}
+      <button
+        onClick={() => setShowMap(false)}
+        className="fixed top-12 left-4 z-30 flex items-center gap-2 bg-sav-bg/80 backdrop-blur-lg border border-white/[0.08] rounded-full px-4 py-2.5 active:scale-95 transition-transform"
+        style={{ border: 'none', cursor: 'pointer' }}
+      >
+        <ChevronLeft size={16} className="text-sav-text" />
+        <span className="text-sm font-medium text-sav-text">Retour</span>
+      </button>
+
+      {/* Live badge (floating) */}
+      <div className="fixed top-12 right-4 z-30 bg-green-500/20 backdrop-blur-lg border border-green-500/30 rounded-full px-3.5 py-2 flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+        <span className="text-green-400 text-xs font-bold">EN DIRECT</span>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
-
-        {/* Carte */}
-        <TrackingMap
-          pickup={PICKUP_POS}
-          delivery={DELIVERY_POS}
-          courierName={mockOrder.courier.name}
-          eta="~8 min"
-        />
-
-        {/* Progression */}
-        <div className="bg-sav-surface border border-sav-border rounded-2xl p-4">
-          <h2 className="text-sm font-semibold text-sav-text mb-4">Progression</h2>
-          <div className="space-y-0">
-            {STATUS_STEPS.map((s, i) => (
-              <div key={s.key} className="flex gap-3">
-                <div className="flex flex-col items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 ${
-                    s.done   ? 'bg-green-500/20 border border-green-500/40' :
-                    s.active ? 'bg-sav-gold/20 border-2 border-sav-gold' :
-                               'bg-sav-surface-2 border border-sav-border'
-                  }`}>
-                    {(() => { const Icon = STATUS_ICONS[s.key] || Package; return s.done ? <CheckCircle size={14} className="text-green-400" /> : <Icon size={14} className={s.active ? 'text-sav-gold' : 'text-sav-text-muted'} />; })()}
-                  </div>
-                  {i < STATUS_STEPS.length - 1 && (
-                    <div className={`w-px flex-1 my-1 min-h-[20px] ${s.done ? 'bg-green-500/40' : 'bg-sav-border'}`} />
-                  )}
-                </div>
-                <div className={`pb-4 flex-1 ${i === STATUS_STEPS.length - 1 ? 'pb-0' : ''}`}>
-                  <p className={`text-sm font-medium ${s.active ? 'text-sav-gold' : s.done ? 'text-sav-text' : 'text-sav-text-muted'}`}>
-                    {s.label}
-                  </p>
-                  {s.active && (
-                    <p className="text-xs text-sav-text-muted mt-0.5 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-sav-gold animate-pulse" />
-                      ~8 min estimé
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Livreur */}
-        <div className="bg-sav-surface border border-sav-border rounded-2xl p-4">
-          <h2 className="text-sm font-semibold text-sav-text mb-3">Votre livreur</h2>
+      {/* Bottom Sheet */}
+      <BottomSheet
+        snapPoints={[28, 60, 90]}
+        initialSnap={0}
+        headerContent={
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-sav-gold/20 border border-sav-gold/30 flex items-center justify-center text-lg font-bold text-sav-gold">
+            <div className="w-11 h-11 rounded-full bg-sav-gold/15 border border-sav-gold/30 flex items-center justify-center text-base font-bold text-sav-gold shrink-0">
               {mockOrder.courier.name.charAt(0)}
             </div>
-            <div className="flex-1">
-              <p className="font-semibold text-sav-text">{mockOrder.courier.name}</p>
-              <p className="text-xs text-sav-text-muted">{mockOrder.courier.vehicle}</p>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-sav-text text-sm truncate">{mockOrder.courier.name}</p>
+              <p className="text-xs text-sav-text-muted truncate">{mockOrder.courier.vehicle}</p>
             </div>
-            <a href={`tel:${mockOrder.courier.phone}`}
-              className="w-10 h-10 rounded-full bg-sav-gold/10 border border-sav-gold/30 flex items-center justify-center active:scale-95 transition-transform">
-              <Phone size={18} className="text-sav-gold" />
-            </a>
+            <div className="flex items-center gap-2 shrink-0">
+              <div className="bg-sav-gold/10 border border-sav-gold/25 rounded-xl px-3 py-1.5 text-center">
+                <p className="text-[10px] text-sav-text-muted leading-tight">ETA</p>
+                <p className="text-sm font-black text-sav-gold leading-tight">~8 min</p>
+              </div>
+              <a
+                href={`tel:${mockOrder.courier.phone}`}
+                className="w-10 h-10 rounded-full bg-sav-gold/10 border border-sav-gold/30 flex items-center justify-center active:scale-95 transition-transform"
+              >
+                <Phone size={16} className="text-sav-gold" />
+              </a>
+            </div>
           </div>
-        </div>
+        }
+      >
+        <div className="space-y-5 pt-4">
+          {/* Progression */}
+          <div>
+            <h2 className="text-sm font-semibold text-sav-text mb-4">Progression</h2>
+            <div className="space-y-0">
+              {STATUS_STEPS.map((s, i) => (
+                <div key={s.key} className="flex gap-3">
+                  <div className="flex flex-col items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 ${
+                      s.done   ? 'bg-green-500/20 border border-green-500/40' :
+                      s.active ? 'bg-sav-gold/20 border-2 border-sav-gold' :
+                                 'bg-sav-surface-2 border border-sav-border'
+                    }`}>
+                      {(() => { const Icon = STATUS_ICONS[s.key] || Package; return s.done ? <CheckCircle size={14} className="text-green-400" /> : <Icon size={14} className={s.active ? 'text-sav-gold' : 'text-sav-text-muted'} />; })()}
+                    </div>
+                    {i < STATUS_STEPS.length - 1 && (
+                      <div className={`w-px flex-1 my-1 min-h-[20px] ${s.done ? 'bg-green-500/40' : 'bg-sav-border'}`} />
+                    )}
+                  </div>
+                  <div className={`pb-4 flex-1 ${i === STATUS_STEPS.length - 1 ? 'pb-0' : ''}`}>
+                    <p className={`text-sm font-medium ${s.active ? 'text-sav-gold' : s.done ? 'text-sav-text' : 'text-sav-text-muted'}`}>
+                      {s.label}
+                    </p>
+                    {s.active && (
+                      <p className="text-xs text-sav-text-muted mt-0.5 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sav-gold animate-pulse" />
+                        ~8 min estimé
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
-        {/* Itinéraire */}
-        <div className="bg-sav-surface border border-sav-border rounded-2xl p-4 space-y-3">
-          <div className="flex gap-2 text-sm">
-            <MapPin size={15} className="text-green-400 mt-0.5 shrink-0" />
-            <div>
-              <p className="text-xs text-green-400 font-medium">COLLECTE</p>
-              <p className="text-sav-text">{mockOrder.pickup}</p>
+          {/* Itinéraire */}
+          <div className="bg-sav-surface-2 rounded-2xl p-4 space-y-3">
+            <div className="flex gap-2 text-sm">
+              <MapPin size={15} className="text-green-400 mt-0.5 shrink-0" />
+              <div>
+                <p className="text-xs text-green-400 font-medium">COLLECTE</p>
+                <p className="text-sav-text">{mockOrder.pickup}</p>
+              </div>
+            </div>
+            <div className="flex gap-2 text-sm">
+              <MapPin size={15} className="text-sav-gold mt-0.5 shrink-0" />
+              <div>
+                <p className="text-xs text-sav-gold font-medium">LIVRAISON</p>
+                <p className="text-sav-text">{mockOrder.delivery}</p>
+                <p className="text-xs text-sav-text-muted">{mockOrder.destinataire}</p>
+              </div>
             </div>
           </div>
-          <div className="flex gap-2 text-sm">
-            <MapPin size={15} className="text-sav-gold mt-0.5 shrink-0" />
-            <div>
-              <p className="text-xs text-sav-gold font-medium">LIVRAISON</p>
-              <p className="text-sav-text">{mockOrder.delivery}</p>
-              <p className="text-xs text-sav-text-muted">{mockOrder.destinataire}</p>
-            </div>
-          </div>
-          <div className="flex justify-between items-center pt-2 border-t border-sav-border">
+
+          {/* Prix */}
+          <div className="flex justify-between items-center bg-sav-gold/5 border border-sav-gold/15 rounded-2xl p-4">
             <span className="text-sav-text-muted text-sm">Total à payer</span>
-            <span className="text-sav-gold font-bold">{mockOrder.price.toLocaleString()} FCFA</span>
+            <span className="text-sav-gold font-black text-lg">{mockOrder.price.toLocaleString()} FCFA</span>
           </div>
         </div>
-      </div>
+      </BottomSheet>
     </main>
   );
 }
