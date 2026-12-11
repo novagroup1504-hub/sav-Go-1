@@ -110,3 +110,13 @@
   from { transform: scale(0); opacity: 0 }
   to   { transform: scale(1); opacity: 1 }
 }
+
+/* ── Mobile Utilities ── */
+.safe-top { padding-top: env(safe-area-inset-top) }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom) }
+
+@layer utilities {
+  .touch-bounce {
+    @apply active:scale-[0.97] transition-transform duration-100;
+  }
+}
