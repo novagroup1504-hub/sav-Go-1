@@ -1,4 +1,5 @@
 ﻿import type { Metadata, Viewport } from 'next';
+import { SplashScreen } from '@/components/SplashScreen';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
       <body className="min-h-dvh bg-sav-bg text-sav-text antialiased">
-        {children}
+        <SplashScreen>{children}</SplashScreen>
         <script
           dangerouslySetInnerHTML={{
             __html: `
