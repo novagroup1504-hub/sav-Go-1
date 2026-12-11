@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Plus, MapPin, Clock, ChevronRight, Package, History, Star } from 'lucide-react';
 import { getUser, type MockUser } from '@/lib/mock-auth';
+import { ClientHomeSkeleton } from '@/components/Skeleton';
 
 const mockRecentOrders = [
   { id: 'cmd-003', reference: 'SAV-20261210-0051', from: 'Marché Central', to: 'Cité CADOS', status: 'delivered', statusLabel: 'Livrée', price: 1500, date: '10 déc.' },
@@ -20,7 +21,7 @@ export default function ClientHomePage() {
     setUser(u);
   }, []);
 
-  if (!user) return null;
+  if (!user) return <ClientHomeSkeleton />;
 
   const greeting = new Date().getHours() < 12 ? 'Bonjour' : new Date().getHours() < 18 ? 'Bon après-midi' : 'Bonsoir';
 
