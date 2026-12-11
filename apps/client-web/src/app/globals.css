@@ -87,6 +87,15 @@
   to   { opacity: 0 }
 }
 
+/* ── Bottom Sheet ── */
+@keyframes sheet-up {
+  from { transform: translateY(100%) }
+  to   { transform: translateY(0) }
+}
+.bottom-sheet-shadow {
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
+}
+
 /* ── Bottom Nav ── */
 @keyframes nav-pill-in {
   from { transform: scale(0); opacity: 0 }
