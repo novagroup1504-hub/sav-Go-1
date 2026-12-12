@@ -1,11 +1,11 @@
 ﻿import Link from 'next/link';
-import { MapPin, Package, Bike, CheckCircle, Zap, Lock, Coins, Smartphone, Trophy, Phone, Rocket, Ruler } from 'lucide-react';
+import { MapPin, Package, Truck, CheckCircle, Zap, Lock, Coins, Smartphone, Trophy, Phone, Rocket, Ruler } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 const STEPS: { num: string; Icon: LucideIcon; title: string; desc: string }[] = [
   { num: '01', Icon: MapPin, title: 'Choisissez le départ', desc: 'Indiquez où le colis doit être collecté dans Duékoué.' },
   { num: '02', Icon: Package, title: 'Indiquez la destination', desc: 'Entrez l\'adresse du destinataire et son numéro de téléphone.' },
-  { num: '03', Icon: Bike, title: 'Un livreur arrive', desc: 'Un livreur certifié SAV GO est affecté en quelques secondes.' },
+  { num: '03', Icon: Truck, title: 'Un livreur arrive', desc: 'Un livreur certifié SAV GO est affecté en quelques secondes.' },
   { num: '04', Icon: CheckCircle, title: 'Livraison confirmée', desc: 'Le destinataire confirme la réception avec un code secret.' },
 ];
 
@@ -53,9 +53,7 @@ export default function HomePage() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-sav-bg/90 backdrop-blur-md border-b border-sav-border">
         <div className="max-w-lg mx-auto px-5 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-sav-gold/15 border border-sav-gold/30 flex items-center justify-center">
-              <Bike size={16} className="text-sav-gold" />
-            </div>
+            <img src="/images/logo.png" alt="SAV GO" className="w-8 h-8 rounded-xl object-contain" style={{ mixBlendMode: 'screen' }} />
             <span className="font-black text-sav-gold text-lg tracking-wider">SAV GO</span>
           </div>
           <Link href="/connexion" className="text-sav-gold text-sm font-semibold border border-sav-gold/40 px-4 py-1.5 rounded-full active:scale-95 transition-transform">
@@ -75,19 +73,8 @@ export default function HomePage() {
 
         {/* Logo grand */}
         <div className="flex justify-center mb-6">
-          <div className="w-28 h-28 rounded-3xl bg-sav-surface border border-sav-border shadow-2xl shadow-sav-gold/10 flex items-center justify-center">
-            <svg viewBox="0 0 80 80" width="60" height="60">
-              <g transform="translate(40,34)">
-                <circle cx="-15" cy="16" r="12" fill="none" stroke="#C8A04A" strokeWidth="4"/>
-                <circle cx="-15" cy="16" r="3.5" fill="#C8A04A"/>
-                <circle cx="17" cy="16" r="12" fill="none" stroke="#C8A04A" strokeWidth="4"/>
-                <circle cx="17" cy="16" r="3.5" fill="#C8A04A"/>
-                <line x1="-5" y1="16" x2="4" y2="-4" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
-                <line x1="4" y1="-4" x2="10" y2="16" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
-                <line x1="4" y1="-4" x2="-5" y2="-4" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
-                <line x1="10" y1="4" x2="20" y2="4" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
-              </g>
-            </svg>
+          <div className="w-28 h-28 rounded-3xl bg-sav-surface border border-sav-border shadow-2xl shadow-sav-gold/10 flex items-center justify-center overflow-hidden">
+            <img src="/images/logo.png" alt="SAV GO" className="w-24 h-24 object-contain" style={{ mixBlendMode: 'screen' }} />
           </div>
         </div>
 
@@ -109,7 +96,7 @@ export default function HomePage() {
             Commander une livraison
           </Link>
           <Link href="/inscription/livreur" className="btn-outline text-base">
-            <Bike size={20} /> Devenir livreur SAV GO
+            <Truck size={20} /> Devenir livreur SAV GO
           </Link>
         </div>
 
@@ -227,7 +214,7 @@ export default function HomePage() {
       {/* ══════════ CTA LIVREUR ══════════ */}
       <section className="px-5 pb-14 max-w-lg mx-auto">
         <div className="bg-sav-gold/8 border-2 border-sav-gold/30 rounded-3xl p-6 text-center">
-          <div className="mb-4"><Bike size={48} className="text-sav-gold mx-auto" /></div>
+          <div className="mb-4"><img src="/images/logo.png" alt="SAV GO" className="w-16 h-16 mx-auto object-contain" style={{ mixBlendMode: 'screen' }} /></div>
           <h2 className="text-xl font-black text-sav-text mb-2">Rejoignez notre équipe</h2>
           <p className="text-sav-text-secondary text-sm leading-relaxed mb-5">
             Devenez livreur SAV GO et gagnez jusqu&apos;à <strong className="text-sav-gold">67 000 FCFA par mois</strong> à votre propre rythme.
