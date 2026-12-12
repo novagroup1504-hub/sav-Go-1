@@ -197,13 +197,13 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
     </div>
   );
 
-  // Plein écran : on remplit tout le parent
+  // Plein écran : dimensions explicites comme la page test
   if (fullScreen) {
     return (
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}>
+      <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 60 }}>
         {status === 'loading' && spinner}
         {status === 'error' && errorFallback}
-        <div ref={mapRef} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+        <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
       </div>
     );
   }

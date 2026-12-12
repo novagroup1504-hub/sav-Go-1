@@ -237,8 +237,8 @@ export default function SuiviPage() {
 
   /* ════════ VUE 2 : Carte plein écran + Bottom Sheet ════════ */
   return (
-    <main className="fixed inset-0 z-[60]" style={{ background: 'transparent' }}>
-      {/* Full-screen map */}
+    <>
+      {/* Carte en dessous de tout */}
       <TrackingMap
         fullScreen
         pickup={{ ...PICKUP_POS, label: mockOrder.pickup }}
@@ -249,7 +249,7 @@ export default function SuiviPage() {
       {/* Back button (floating) */}
       <button
         onClick={() => setShowMap(false)}
-        className="fixed top-12 left-4 z-[80] flex items-center gap-2 bg-white/90 backdrop-blur-lg border border-sav-border rounded-full px-4 py-2.5 active:scale-95 transition-transform shadow-sm"
+        className="fixed top-12 left-4 z-[70] flex items-center gap-2 bg-white/90 backdrop-blur-lg border border-sav-border rounded-full px-4 py-2.5 active:scale-95 transition-transform shadow-sm"
         style={{ cursor: 'pointer' }}
       >
         <ChevronLeft size={16} className="text-sav-text" />
@@ -257,7 +257,7 @@ export default function SuiviPage() {
       </button>
 
       {/* Live badge (floating) */}
-      <div className="fixed top-12 right-4 z-[80] bg-white/90 backdrop-blur-lg border border-green-500/30 rounded-full px-3.5 py-2 flex items-center gap-2 shadow-sm">
+      <div className="fixed top-12 right-4 z-[70] bg-white/90 backdrop-blur-lg border border-green-500/30 rounded-full px-3.5 py-2 flex items-center gap-2 shadow-sm">
         <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
         <span className="text-green-600 text-xs font-bold">EN DIRECT</span>
       </div>
@@ -352,6 +352,6 @@ export default function SuiviPage() {
           </div>
         </div>
       </BottomSheet>
-    </main>
+    </>
   );
 }
