@@ -90,7 +90,7 @@ export default function CommanderPage() {
     : null;
 
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-dvh pb-24">
       {/* Header */}
       <div className="px-5 pt-14 pb-4 border-b border-sav-border">
         <BackButton href="/client" />
@@ -124,7 +124,7 @@ export default function CommanderPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+      <div className="px-5 py-5 space-y-5">
 
         {/* ÉTAPE 1 — Collecte */}
         {step === 1 && (
@@ -342,7 +342,7 @@ export default function CommanderPage() {
       </div>
 
       {/* Footer nav */}
-      <div className="px-5 py-4 border-t border-sav-border flex gap-3">
+      <div className="fixed bottom-0 left-0 right-0 z-40 px-5 py-4 border-t border-sav-border bg-sav-surface flex gap-3" style={{ paddingBottom: 'max(16px, env(safe-area-inset-bottom))' }}>
         {step > 1 && (
           <button onClick={prev} className="btn-outline flex-none w-14">
             <ChevronLeft size={20} />
