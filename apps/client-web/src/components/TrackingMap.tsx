@@ -151,25 +151,31 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
     if (!mounted) return;
     if (!API_KEY) { setStatus('error'); setErrMsg('Clé API manquante'); return; }
 
-    const tryInit = () => {
-      if (window.google?.maps) { initMap(); return; }
-      const existing = document.getElementById('gmaps-script');
-      if (!existing) {
-        window.__gmapsReady = initMap;
-        const s = document.createElement('script');
-        s.id = 'gmaps-script';
-        s.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&language=fr&callback=__gmapsReady`;
-        s.async = true; s.defer = true;
-        s.onerror = () => { setStatus('error'); setErrMsg('Impossible de charger Google Maps'); };
-        document.head.appendChild(s);
-      } else {
-        const iv = setInterval(() => { if (window.google?.maps) { clearInterval(iv); initMap(); } }, 150);
-        setTimeout(() => { clearInterval(iv); if (!window.google?.maps) { setStatus('error'); setErrMsg('Timeout chargement Google Maps'); } }, 10000);
+    // Polling : attend que google.maps ET mapRef soient tous les deux prêts
+    const poll = setInterval(() => {
+      if (window.google?.maps && mapRef.current && !mapInst.current) {
+        clearInterval(poll);
+        initMap();
       }
-    };
-    tryInit();
+    }, 200);
 
-    return () => { cancelAnimationFrame(animFrame.current); };
+    // Charger le script si pas encore fait
+    if (!window.google?.maps && !document.getElementById('gmaps-script')) {
+      const s = document.createElement('script');
+      s.id = 'gmaps-script';
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&language=fr`;
+      s.async = true;
+      s.defer = true;
+      s.onerror = () => { clearInterval(poll); setStatus('error'); setErrMsg('Impossible de charger Google Maps'); };
+      document.head.appendChild(s);
+    }
+
+    const timeout = setTimeout(() => {
+      clearInterval(poll);
+      if (!mapInst.current) { setStatus('error'); setErrMsg('La carte n\'a pas pu se charger'); }
+    }, 15000);
+
+    return () => { clearInterval(poll); clearTimeout(timeout); cancelAnimationFrame(animFrame.current); };
   }, [mounted]);
 
   if (!mounted) return null;
@@ -197,7 +203,7 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}>
         {status === 'loading' && spinner}
         {status === 'error' && errorFallback}
-        <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
+        <div ref={mapRef} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
       </div>
     );
   }
@@ -206,7 +212,7 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
     <div style={{ position: 'relative', width: '100%', height: 260, borderRadius: 16, overflow: 'hidden' }}>
       {status === 'loading' && spinner}
       {status === 'error' && errorFallback}
-      <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
+      <div ref={mapRef} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
     </div>
   );
 }
