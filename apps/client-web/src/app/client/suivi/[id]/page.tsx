@@ -237,7 +237,7 @@ export default function SuiviPage() {
 
   /* ════════ VUE 2 : Carte plein écran + Bottom Sheet ════════ */
   return (
-    <main className="fixed inset-0 bg-sav-bg z-[60]">
+    <main className="fixed inset-0 z-[60]" style={{ background: 'transparent' }}>
       {/* Full-screen map */}
       <TrackingMap
         fullScreen
