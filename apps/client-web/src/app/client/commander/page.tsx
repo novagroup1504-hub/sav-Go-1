@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { MapPin, User, Package, ChevronRight, ChevronLeft, Loader2, FileText, UtensilsCrossed, Pill, Shirt, Smartphone, Box } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { BackButton } from '@/components/BackButton';
 import { formatPhone, isValidPhone, cn } from '@/lib/utils';
 import { QUARTIERS, PACKAGE_TYPES, estimatePrice } from '@/lib/mock-auth';
 
-const PACKAGE_ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const PACKAGE_ICONS: Record<string, LucideIcon> = {
   documents: FileText,
   nourriture: UtensilsCrossed,
   medicaments: Pill,
