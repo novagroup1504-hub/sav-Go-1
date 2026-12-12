@@ -101,34 +101,61 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
         zIndex: 999,
       });
 
-      const svc      = new window.google.maps.DirectionsService();
-      const renderer = new window.google.maps.DirectionsRenderer({
-        map,
-        suppressMarkers: true,
-        polylineOptions: {
-          strokeColor: '#B8860B',
-          strokeWeight: 4,
-          strokeOpacity: 0.8,
-        },
-      });
+      // Tracer la route — essayer Directions, sinon ligne droite
+      try {
+        const svc      = new window.google.maps.DirectionsService();
+        const renderer = new window.google.maps.DirectionsRenderer({
+          map,
+          suppressMarkers: true,
+          polylineOptions: {
+            strokeColor: '#B8860B',
+            strokeWeight: 4,
+            strokeOpacity: 0.8,
+          },
+        });
 
-      svc.route({
-        origin: pickup,
-        destination: delivery,
-        travelMode: window.google.maps.TravelMode.DRIVING,
-      }, (result, status) => {
-        if (status === 'OK' && result) {
-          renderer.setDirections(result);
-          const path = result.routes[0].overview_path;
-          routePoints.current = path;
-          setLive(true);
-          startAnimation(map);
-        }
-      });
+        svc.route({
+          origin: pickup,
+          destination: delivery,
+          travelMode: window.google.maps.TravelMode.DRIVING,
+        }, (result, status) => {
+          if (status === 'OK' && result) {
+            renderer.setDirections(result);
+            const path = result.routes[0].overview_path;
+            routePoints.current = path;
+            setLive(true);
+            startAnimation(map);
+          } else {
+            drawFallbackLine(map);
+          }
+        });
+      } catch {
+        drawFallbackLine(map);
+      }
     } catch (e) {
       setError('Erreur lors du chargement de la carte');
       setLoading(false);
     }
+  };
+
+  const drawFallbackLine = (map: google.maps.Map) => {
+    const path = [
+      new window.google.maps.LatLng(pickup.lat, pickup.lng),
+      new window.google.maps.LatLng(lerp(pickup.lat, delivery.lat, 0.3), lerp(pickup.lng, delivery.lng, 0.35)),
+      new window.google.maps.LatLng(lerp(pickup.lat, delivery.lat, 0.6), lerp(pickup.lng, delivery.lng, 0.7)),
+      new window.google.maps.LatLng(delivery.lat, delivery.lng),
+    ];
+    new window.google.maps.Polyline({
+      path,
+      map,
+      strokeColor: '#B8860B',
+      strokeWeight: 4,
+      strokeOpacity: 0.8,
+      geodesic: true,
+    });
+    routePoints.current = path;
+    setLive(true);
+    startAnimation(map);
   };
 
   const startAnimation = (map: google.maps.Map) => {
@@ -176,7 +203,7 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
 
     const script = document.createElement('script');
     script.id = 'gmaps-script';
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&language=fr`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&language=fr&loading=async`;
     script.async = true;
     script.defer = true;
     script.onload = start;

@@ -3,8 +3,10 @@
 import { useState, useEffect } from 'react';
 import { Phone, MapPin, ChevronLeft, Package, Bike, ClipboardList, Rocket, CheckCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { TrackingMap } from '@/components/TrackingMap';
+import dynamic from 'next/dynamic';
 import { BottomSheet } from '@/components/BottomSheet';
+
+const TrackingMap = dynamic(() => import('@/components/TrackingMap').then(m => ({ default: m.TrackingMap })), { ssr: false });
 
 const STATUS_ICONS: Record<string, LucideIcon> = {
   created: ClipboardList,
