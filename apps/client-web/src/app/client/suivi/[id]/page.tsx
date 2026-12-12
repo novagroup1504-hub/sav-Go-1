@@ -49,16 +49,22 @@ const MOTO_IMAGES = [
   '/images/motogrise.png',
 ];
 
+function getMotoForOrder(ref: string): string {
+  let hash = 0;
+  for (let i = 0; i < ref.length; i++) hash = (hash * 31 + ref.charCodeAt(i)) | 0;
+  return MOTO_IMAGES[Math.abs(hash) % MOTO_IMAGES.length];
+}
+
 export default function SuiviPage() {
   const [showMap, setShowMap] = useState(false);
-  const [motoIndex, setMotoIndex] = useState(0);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const motoSrc = getMotoForOrder(mockOrder.reference);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setMotoIndex(i => (i + 1) % MOTO_IMAGES.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
+    const img = new Image();
+    img.onload = () => setImageLoaded(true);
+    img.src = motoSrc;
+  }, [motoSrc]);
 
   /* ════════ VUE 1 : Écran principal avec moto ════════ */
   if (!showMap) {
@@ -87,26 +93,24 @@ export default function SuiviPage() {
           <p style={{ color: '#B8860B', fontSize: 12, fontFamily: 'monospace', marginTop: 4 }}>{mockOrder.reference}</p>
         </div>
 
-        {/* Carte moto — carrousel */}
+        {/* Carte moto — une moto différente par commande */}
         <div style={{ padding: '0 20px', marginBottom: 20 }}>
           <div style={{
             borderRadius: 20,
-            border: '1px solid #E0E0E0',
+            border: '1px solid #EBEBEB',
             position: 'relative', overflow: 'hidden',
             minHeight: 280,
-            background: '#FFFFFF',
+            background: '#F0F0F0',
           }}>
-            {/* Images carrousel */}
-            {MOTO_IMAGES.map((src, i) => (
-              <div key={src} style={{
-                position: 'absolute', inset: 0,
-                backgroundImage: `url(${src})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center 40%',
-                opacity: i === motoIndex ? 1 : 0,
-                transition: 'opacity 0.8s ease-in-out',
-              }} />
-            ))}
+            {/* Image moto unique par commande */}
+            <div style={{
+              position: 'absolute', inset: 0,
+              backgroundImage: imageLoaded ? `url(${motoSrc})` : 'none',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center 40%',
+              opacity: imageLoaded ? 1 : 0,
+              transition: 'opacity 0.4s ease',
+            }} />
 
             {/* Overlay léger */}
             <div style={{
@@ -139,17 +143,6 @@ export default function SuiviPage() {
               </h3>
 
               <div style={{ flex: 1 }} />
-
-              {/* Dots indicateur */}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 14 }}>
-                {MOTO_IMAGES.map((_, i) => (
-                  <span key={i} style={{
-                    width: i === motoIndex ? 18 : 6, height: 6, borderRadius: 3,
-                    background: i === motoIndex ? '#B8860B' : 'rgba(255,255,255,0.4)',
-                    transition: 'all 0.3s ease',
-                  }} />
-                ))}
-              </div>
 
               {/* ETA + Distance */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
