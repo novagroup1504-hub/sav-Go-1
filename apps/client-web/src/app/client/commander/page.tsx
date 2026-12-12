@@ -92,7 +92,7 @@ export default function CommanderPage() {
   return (
     <main className="pb-28">
       {/* Header */}
-      <div className="px-5 pt-14 pb-4 border-b border-sav-border">
+      <div className="sticky top-0 z-30 px-5 pt-14 pb-4 border-b border-sav-border bg-sav-bg">
         <BackButton href="/client" />
         <div className="mt-4 flex items-center justify-between">
           <h1 className="text-xl font-bold text-sav-text">Nouvelle livraison</h1>
