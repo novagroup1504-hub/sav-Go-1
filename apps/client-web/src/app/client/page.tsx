@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Plus, MapPin, Clock, ChevronRight, Package, History, Star } from 'lucide-react';
+import { Plus, MapPin, Clock, ChevronRight, Package, History, Star, Bike } from 'lucide-react';
 import { getUser, type MockUser } from '@/lib/mock-auth';
 import { ClientHomeSkeleton } from '@/components/Skeleton';
 
@@ -32,7 +32,9 @@ export default function ClientHomePage() {
       <div className="px-5 pt-12 pb-6">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <img src="/images/logo.png" alt="SAV GO" className="w-12 h-12 object-contain rounded-xl" />
+            <div className="w-12 h-12 rounded-xl bg-sav-gold/15 border border-sav-gold/30 flex items-center justify-center">
+              <Bike size={24} className="text-sav-gold" />
+            </div>
             <div>
               <h1 className="text-2xl font-black text-sav-gold tracking-wider leading-none">SAV GO</h1>
               <p className="text-[9px] text-sav-text-muted tracking-[2.5px] uppercase mt-0.5">Livraison express</p>
