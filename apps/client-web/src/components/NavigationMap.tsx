@@ -188,8 +188,8 @@ export function NavigationMap({ destination, stepLabel }: Props) {
               if (gMap.current && mkMe.current) {
                 mkMe.current.setPosition(p2);
                 gMap.current.panTo(p2);
-                if (gMap.current.getTilt() > 0) {
-                  gMap.current.setHeading(getBearing(lastPos.current, p2));
+                if (gMap.current!.getTilt()! > 0) {
+                  gMap.current!.setHeading(getBearing(lastPos.current, p2));
                 }
               }
               lastPos.current = p2;
