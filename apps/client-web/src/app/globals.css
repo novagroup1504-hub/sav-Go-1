@@ -12,7 +12,7 @@
     @apply bg-sav-bg text-sav-text;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     min-height: 100dvh;
-    overscroll-behavior: none;
+    overscroll-behavior-x: none;
   }
 
   input, textarea, select {

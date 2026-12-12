@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
-      <body className="min-h-dvh bg-sav-bg text-sav-text antialiased">
+      <body className="bg-sav-bg text-sav-text antialiased">
         <SplashScreen>{children}</SplashScreen>
         <script
           dangerouslySetInnerHTML={{
