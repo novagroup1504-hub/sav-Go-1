@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Phone, MapPin, ChevronLeft, Package, Bike, ClipboardList, Rocket, CheckCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { TrackingMap } from '@/components/TrackingMap';
@@ -37,8 +37,28 @@ const mockOrder = {
 const PICKUP_POS   = { lat: 6.7472, lng: -7.3510 };
 const DELIVERY_POS = { lat: 6.7380, lng: -7.3420 };
 
+const MOTO_IMAGES = [
+  '/images/motonoir.png',
+  '/images/motorouge.png',
+  '/images/motobleu.png',
+  '/images/motoorange.png',
+  '/images/motoblanche.png',
+  '/images/motoviolet.png',
+  '/images/motojaune.png',
+  '/images/motoverte.png',
+  '/images/motogrise.png',
+];
+
 export default function SuiviPage() {
   const [showMap, setShowMap] = useState(false);
+  const [motoIndex, setMotoIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setMotoIndex(i => (i + 1) % MOTO_IMAGES.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   /* ════════ VUE 1 : Écran principal avec moto ════════ */
   if (!showMap) {
@@ -63,25 +83,35 @@ export default function SuiviPage() {
 
         {/* Référence */}
         <div style={{ padding: '0 20px 12px' }}>
-          <h1 style={{ color: 'white', fontSize: 20, fontWeight: 800, margin: 0 }}>Suivi de livraison</h1>
+          <h1 style={{ color: '#1A1A1A', fontSize: 20, fontWeight: 800, margin: 0 }}>Suivi de livraison</h1>
           <p style={{ color: '#B8860B', fontSize: 12, fontFamily: 'monospace', marginTop: 4 }}>{mockOrder.reference}</p>
         </div>
 
-        {/* Carte moto */}
+        {/* Carte moto — carrousel */}
         <div style={{ padding: '0 20px', marginBottom: 20 }}>
           <div style={{
             borderRadius: 20,
-            border: '1px solid rgba(200,160,74,0.25)',
+            border: '1px solid #E0E0E0',
             position: 'relative', overflow: 'hidden',
-            backgroundImage: 'url(/images/motonoir.png)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center 40%',
             minHeight: 280,
+            background: '#FFFFFF',
           }}>
-            {/* Overlay */}
+            {/* Images carrousel */}
+            {MOTO_IMAGES.map((src, i) => (
+              <div key={src} style={{
+                position: 'absolute', inset: 0,
+                backgroundImage: `url(${src})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center 40%',
+                opacity: i === motoIndex ? 1 : 0,
+                transition: 'opacity 0.8s ease-in-out',
+              }} />
+            ))}
+
+            {/* Overlay léger */}
             <div style={{
               position: 'absolute', inset: 0,
-              background: 'linear-gradient(180deg, rgba(10,10,20,0.7) 0%, rgba(10,10,20,0.2) 35%, rgba(10,10,20,0.55) 65%, rgba(10,10,20,0.92) 100%)',
+              background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.1) 35%, rgba(0,0,0,0.3) 65%, rgba(0,0,0,0.75) 100%)',
             }} />
 
             {/* Contenu */}
@@ -90,7 +120,7 @@ export default function SuiviPage() {
               {/* Badge */}
               <div style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6, alignSelf: 'flex-start',
-                background: 'rgba(34,197,94,0.2)', border: '1px solid rgba(34,197,94,0.4)',
+                background: 'rgba(34,197,94,0.25)', border: '1px solid rgba(34,197,94,0.5)',
                 borderRadius: 20, padding: '5px 14px',
                 backdropFilter: 'blur(8px)',
               }}>
@@ -103,28 +133,27 @@ export default function SuiviPage() {
               {/* Titre */}
               <h3 style={{
                 color: 'white', fontSize: 22, fontWeight: 800, margin: '12px 0 0', lineHeight: 1.3,
-                textShadow: '0 2px 8px rgba(0,0,0,0.6)',
+                textShadow: '0 2px 12px rgba(0,0,0,0.5)',
               }}>
                 Votre coursier est<br />en route
               </h3>
 
               <div style={{ flex: 1 }} />
 
-              {/* Pin + route */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 14 }}>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="#22c55e" stroke="none">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                </svg>
-                <div style={{ flex: 1, height: 0, borderTop: '2px dashed rgba(200,160,74,0.5)' }} />
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="rgba(200,160,74,0.6)" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <circle cx="12" cy="12" r="3" fill="rgba(200,160,74,0.6)" />
-                </svg>
+              {/* Dots indicateur */}
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 14 }}>
+                {MOTO_IMAGES.map((_, i) => (
+                  <span key={i} style={{
+                    width: i === motoIndex ? 18 : 6, height: 6, borderRadius: 3,
+                    background: i === motoIndex ? '#B8860B' : 'rgba(255,255,255,0.4)',
+                    transition: 'all 0.3s ease',
+                  }} />
+                ))}
               </div>
 
               {/* ETA + Distance */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: '#555555', fontSize: 13 }}>
+                <span style={{ color: 'rgba(255,255,255,0.8)', fontSize: 13 }}>
                   Arrivée estimée · <strong style={{ color: 'white' }}>{mockOrder.eta}</strong>
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -153,7 +182,7 @@ export default function SuiviPage() {
               {mockOrder.courier.name.charAt(0)}
             </div>
             <div style={{ flex: 1 }}>
-              <p style={{ color: 'white', fontWeight: 600, fontSize: 15, margin: 0 }}>{mockOrder.courier.name}</p>
+              <p style={{ color: '#1A1A1A', fontWeight: 600, fontSize: 15, margin: 0 }}>{mockOrder.courier.name}</p>
               <p style={{ color: '#6b7280', fontSize: 12, margin: '2px 0 0' }}>{mockOrder.courier.vehicle}</p>
             </div>
             <a href={`tel:${mockOrder.courier.phone}`} style={{
