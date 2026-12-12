@@ -63,7 +63,7 @@ export default function SuiviPage() {
   /* ════════ VUE 1 : Écran principal avec moto ════════ */
   if (!showMap) {
     return (
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#F5F5F5', minHeight: '100vh' }}>
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#FFFFFF', minHeight: '100vh' }}>
 
         {/* Header */}
         <div style={{ padding: '48px 20px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -246,17 +246,17 @@ export default function SuiviPage() {
       {/* Back button (floating) */}
       <button
         onClick={() => setShowMap(false)}
-        className="fixed top-12 left-4 z-[80] flex items-center gap-2 bg-sav-bg/80 backdrop-blur-lg border border-white/[0.08] rounded-full px-4 py-2.5 active:scale-95 transition-transform"
-        style={{ border: 'none', cursor: 'pointer' }}
+        className="fixed top-12 left-4 z-[80] flex items-center gap-2 bg-white/90 backdrop-blur-lg border border-sav-border rounded-full px-4 py-2.5 active:scale-95 transition-transform shadow-sm"
+        style={{ cursor: 'pointer' }}
       >
         <ChevronLeft size={16} className="text-sav-text" />
         <span className="text-sm font-medium text-sav-text">Retour</span>
       </button>
 
       {/* Live badge (floating) */}
-      <div className="fixed top-12 right-4 z-[80] bg-green-500/20 backdrop-blur-lg border border-green-500/30 rounded-full px-3.5 py-2 flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-        <span className="text-green-400 text-xs font-bold">EN DIRECT</span>
+      <div className="fixed top-12 right-4 z-[80] bg-white/90 backdrop-blur-lg border border-green-500/30 rounded-full px-3.5 py-2 flex items-center gap-2 shadow-sm">
+        <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+        <span className="text-green-600 text-xs font-bold">EN DIRECT</span>
       </div>
 
       {/* Bottom Sheet */}

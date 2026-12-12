@@ -141,7 +141,7 @@ export function BottomSheet({
         willChange: 'transform',
       }}
     >
-      <div className="bg-sav-surface rounded-t-3xl border-t border-white/[0.06] h-full flex flex-col">
+      <div className="bg-white rounded-t-3xl border-t border-sav-border h-full flex flex-col">
         {/* Drag handle */}
         <div
           className="flex items-center justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing touch-none"

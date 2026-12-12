@@ -6,15 +6,15 @@ const config: Config = {
     extend: {
       colors: {
         sav: {
-          bg: '#F5F5F5',
-          surface: '#FFFFFF',
-          'surface-2': '#EBEBEB',
-          border: '#E0E0E0',
+          bg: '#FFFFFF',
+          surface: '#F7F7F7',
+          'surface-2': '#F0F0F0',
+          border: '#EBEBEB',
           gold: '#B8860B',
           'gold-light': '#D4A017',
           text: '#1A1A1A',
           'text-secondary': '#555555',
-          'text-muted': '#888888',
+          'text-muted': '#999999',
         },
       },
       fontFamily: {
