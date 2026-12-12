@@ -60,13 +60,21 @@ function getMotoForOrder(ref: string): string {
 export default function SuiviPage() {
   const [showMap, setShowMap] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const motoSrc = getMotoForOrder(mockOrder.reference);
 
+  useEffect(() => { setMounted(true); }, []);
+
   useEffect(() => {
-    const img = new Image();
+    if (!mounted) return;
+    const img = new window.Image();
     img.onload = () => setImageLoaded(true);
     img.src = motoSrc;
-  }, [motoSrc]);
+  }, [motoSrc, mounted]);
+
+  if (!mounted) {
+    return <main style={{ flex: 1, background: '#FFFFFF', minHeight: '100vh' }} />;
+  }
 
   /* ════════ VUE 1 : Écran principal avec moto ════════ */
   if (!showMap) {
