@@ -264,7 +264,7 @@ export default function CommanderPage() {
                 aria-checked={form.fragile}
                 style={{
                   width: 52, height: 30, borderRadius: 15, position: 'relative',
-                  backgroundColor: form.fragile ? '#C8A04A' : '#2A2A2A',
+                  backgroundColor: form.fragile ? '#B8860B' : '#D1D5DB',
                   transition: 'background-color 0.2s',
                   flexShrink: 0,
                   border: 'none',

@@ -78,14 +78,14 @@ export default function HomePage() {
           <div className="w-28 h-28 rounded-3xl bg-sav-surface border border-sav-border shadow-2xl shadow-sav-gold/10 flex items-center justify-center">
             <svg viewBox="0 0 80 80" width="60" height="60">
               <g transform="translate(40,34)">
-                <circle cx="-15" cy="16" r="12" fill="none" stroke="#C8A04A" strokeWidth="4"/>
-                <circle cx="-15" cy="16" r="3.5" fill="#C8A04A"/>
-                <circle cx="17" cy="16" r="12" fill="none" stroke="#C8A04A" strokeWidth="4"/>
-                <circle cx="17" cy="16" r="3.5" fill="#C8A04A"/>
-                <line x1="-5" y1="16" x2="4" y2="-4" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
-                <line x1="4" y1="-4" x2="10" y2="16" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
-                <line x1="4" y1="-4" x2="-5" y2="-4" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
-                <line x1="10" y1="4" x2="20" y2="4" stroke="#C8A04A" strokeWidth="4" strokeLinecap="round"/>
+                <circle cx="-15" cy="16" r="12" fill="none" stroke="#B8860B" strokeWidth="4"/>
+                <circle cx="-15" cy="16" r="3.5" fill="#B8860B"/>
+                <circle cx="17" cy="16" r="12" fill="none" stroke="#B8860B" strokeWidth="4"/>
+                <circle cx="17" cy="16" r="3.5" fill="#B8860B"/>
+                <line x1="-5" y1="16" x2="4" y2="-4" stroke="#B8860B" strokeWidth="4" strokeLinecap="round"/>
+                <line x1="4" y1="-4" x2="10" y2="16" stroke="#B8860B" strokeWidth="4" strokeLinecap="round"/>
+                <line x1="4" y1="-4" x2="-5" y2="-4" stroke="#B8860B" strokeWidth="4" strokeLinecap="round"/>
+                <line x1="10" y1="4" x2="20" y2="4" stroke="#B8860B" strokeWidth="4" strokeLinecap="round"/>
               </g>
             </svg>
           </div>

@@ -25,7 +25,7 @@ export function BottomNavClient() {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50">
       <div
-        className="bg-sav-surface/80 backdrop-blur-xl border-t border-white/[0.06]"
+        className="bg-sav-surface/90 backdrop-blur-xl border-t border-sav-border"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="flex w-full">
@@ -49,24 +49,23 @@ export function BottomNavClient() {
                     <img
                       src="/images/logo.png"
                       alt="Accueil"
-                      className={`w-[22px] h-[22px] object-contain transition-all duration-200 ${
-                        active ? 'scale-110 brightness-100' : 'brightness-[0.35]'
+                      className={`w-[22px] h-[22px] object-contain rounded transition-all duration-200 ${
+                        active ? 'scale-110 opacity-100' : 'opacity-40'
                       }`}
-                      style={{ mixBlendMode: 'screen' }}
                     />
                   ) : Icon ? (
                     <Icon
                       size={22}
                       strokeWidth={active ? 2.5 : 1.6}
                       className={`transition-all duration-200 ${
-                        active ? 'text-sav-gold scale-110' : 'text-[#4a4a4a]'
+                        active ? 'text-sav-gold scale-110' : 'text-sav-text-muted'
                       }`}
                     />
                   ) : null}
                 </div>
                 <span
                   className={`text-[10px] transition-colors duration-200 ${
-                    active ? 'text-sav-gold font-semibold' : 'text-[#4a4a4a] font-normal'
+                    active ? 'text-sav-gold font-semibold' : 'text-sav-text-muted font-normal'
                   }`}
                 >
                   {label}

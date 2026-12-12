@@ -38,9 +38,8 @@ export function SplashScreen({ children }: SplashScreenProps) {
           <img
             src="/images/logo.png"
             alt="SAV GO"
-            className="w-[120px] h-[120px] object-contain"
+            className="w-[120px] h-[120px] object-contain rounded-3xl"
             style={{
-              mixBlendMode: 'screen',
               animation: 'splash-logo 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both',
             }}
           />

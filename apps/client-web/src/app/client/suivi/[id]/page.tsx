@@ -43,11 +43,11 @@ export default function SuiviPage() {
   /* ════════ VUE 1 : Écran principal avec moto ════════ */
   if (!showMap) {
     return (
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#0a0a14', minHeight: '100vh' }}>
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column', background: '#F5F5F5', minHeight: '100vh' }}>
 
         {/* Header */}
         <div style={{ padding: '48px 20px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <a href="/client" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#9ca3af', fontSize: 14, textDecoration: 'none' }}>
+          <a href="/client" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#555555', fontSize: 14, textDecoration: 'none' }}>
             <ChevronLeft size={18} /> Retour
           </a>
           <span style={{
@@ -64,7 +64,7 @@ export default function SuiviPage() {
         {/* Référence */}
         <div style={{ padding: '0 20px 12px' }}>
           <h1 style={{ color: 'white', fontSize: 20, fontWeight: 800, margin: 0 }}>Suivi de livraison</h1>
-          <p style={{ color: '#C8A04A', fontSize: 12, fontFamily: 'monospace', marginTop: 4 }}>{mockOrder.reference}</p>
+          <p style={{ color: '#B8860B', fontSize: 12, fontFamily: 'monospace', marginTop: 4 }}>{mockOrder.reference}</p>
         </div>
 
         {/* Carte moto */}
@@ -124,7 +124,7 @@ export default function SuiviPage() {
 
               {/* ETA + Distance */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ color: '#9ca3af', fontSize: 13 }}>
+                <span style={{ color: '#555555', fontSize: 13 }}>
                   Arrivée estimée · <strong style={{ color: 'white' }}>{mockOrder.eta}</strong>
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
@@ -141,14 +141,14 @@ export default function SuiviPage() {
         {/* Livreur */}
         <div style={{ padding: '0 20px', marginBottom: 16 }}>
           <div style={{
-            background: '#141414', border: '1px solid #2a2a2a', borderRadius: 16, padding: 16,
+            background: '#FFFFFF', border: '1px solid #E0E0E0', borderRadius: 16, padding: 16,
             display: 'flex', alignItems: 'center', gap: 12,
           }}>
             <div style={{
               width: 48, height: 48, borderRadius: 24,
               background: 'rgba(200,160,74,0.15)', border: '1px solid rgba(200,160,74,0.3)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 18, fontWeight: 800, color: '#C8A04A',
+              fontSize: 18, fontWeight: 800, color: '#B8860B',
             }}>
               {mockOrder.courier.name.charAt(0)}
             </div>
@@ -162,7 +162,7 @@ export default function SuiviPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               textDecoration: 'none',
             }}>
-              <Phone size={18} color="#C8A04A" />
+              <Phone size={18} color="#B8860B" />
             </a>
           </div>
         </div>
@@ -171,8 +171,8 @@ export default function SuiviPage() {
         <div style={{ padding: '0 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <button onClick={() => setShowMap(true)} style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-            background: 'linear-gradient(135deg, #C8A04A, #b8942f)',
-            color: '#0a0a14', fontWeight: 700, fontSize: 15,
+            background: 'linear-gradient(135deg, #B8860B, #9A7209)',
+            color: '#FFFFFF', fontWeight: 700, fontSize: 15,
             padding: '16px 24px', borderRadius: 50,
             border: 'none', cursor: 'pointer',
             boxShadow: '0 4px 20px rgba(200,160,74,0.3)',
@@ -188,8 +188,8 @@ export default function SuiviPage() {
             borderRadius: 16, padding: '14px 18px',
           }}>
             <div style={{ flex: 1 }}>
-              <p style={{ color: '#9ca3af', fontSize: 11, margin: 0 }}>Total à payer</p>
-              <p style={{ color: '#C8A04A', fontSize: 20, fontWeight: 900, margin: 0 }}>
+              <p style={{ color: '#555555', fontSize: 11, margin: 0 }}>Total à payer</p>
+              <p style={{ color: '#B8860B', fontSize: 20, fontWeight: 900, margin: 0 }}>
                 {mockOrder.price.toLocaleString()} FCFA
               </p>
             </div>

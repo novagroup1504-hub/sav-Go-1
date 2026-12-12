@@ -125,7 +125,7 @@ export default function LivreurHomePage() {
                 aria-checked={online}
                 style={{
                   width: 60, height: 32, borderRadius: 16, position: 'relative',
-                  backgroundColor: online ? '#22c55e' : '#2A2A2A',
+                  backgroundColor: online ? '#22c55e' : '#D1D5DB',
                   transition: 'background-color 0.25s',
                   flexShrink: 0, border: 'none', cursor: 'pointer',
                   boxShadow: online ? '0 0 12px rgba(34,197,94,0.4)' : 'none',
