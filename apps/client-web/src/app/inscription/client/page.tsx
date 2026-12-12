@@ -117,7 +117,6 @@ export default function ClientInscriptionPage() {
               type="tel"
               autoComplete="tel"
               inputMode="numeric"
-              autoComplete="off"
               placeholder="07 00 11 22 33"
               className={`input-sav pl-[5.5rem] ${errors.telephone ? 'border-red-500 focus:border-red-500 focus:ring-red-500/40' : ''}`}
               value={form.telephone}
