@@ -2,17 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY!;
+const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || '';
 
-const DARK_STYLE = [
-  { elementType: 'geometry',           stylers: [{ color: '#1a1a2e' }] },
-  { elementType: 'labels.text.fill',   stylers: [{ color: '#8a8a9a' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#0d0d1a' }] },
-  { featureType: 'road',              elementType: 'geometry',       stylers: [{ color: '#2d2d44' }] },
-  { featureType: 'road.highway',      elementType: 'geometry',       stylers: [{ color: '#3d3d5c' }] },
-  { featureType: 'water',             elementType: 'geometry',       stylers: [{ color: '#0d1b2a' }] },
-  { featureType: 'poi',               stylers: [{ visibility: 'off' }] },
-  { featureType: 'transit',           stylers: [{ visibility: 'off' }] },
+const LIGHT_STYLE = [
+  { featureType: 'poi',     stylers: [{ visibility: 'off' }] },
+  { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+  { elementType: 'labels.icon', stylers: [{ visibility: 'simplified' }] },
 ];
 
 interface TrackingMapProps {
@@ -34,102 +29,110 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
   const animFrame     = useRef<number>(0);
   const progress      = useRef<number>(0);
 
-  const [live, setLive] = useState(false);
+  const [live, setLive]     = useState(false);
+  const [error, setError]   = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const initMap = () => {
     if (!mapRef.current) return;
+    if (!window.google?.maps) {
+      setError('Google Maps non disponible');
+      setLoading(false);
+      return;
+    }
 
-    const center = { lat: lerp(pickup.lat, delivery.lat, 0.5), lng: lerp(pickup.lng, delivery.lng, 0.5) };
+    try {
+      const center = { lat: lerp(pickup.lat, delivery.lat, 0.5), lng: lerp(pickup.lng, delivery.lng, 0.5) };
 
-    const map = new window.google.maps.Map(mapRef.current, {
-      center,
-      zoom: 14,
-      mapTypeId: 'roadmap',
-      styles: DARK_STYLE,
-      disableDefaultUI: true,
-      gestureHandling: fullScreen ? 'greedy' : 'cooperative',
-      zoomControl: true,
-    });
-    mapObj.current = map;
+      const map = new window.google.maps.Map(mapRef.current, {
+        center,
+        zoom: 14,
+        mapTypeId: 'roadmap',
+        styles: LIGHT_STYLE,
+        disableDefaultUI: true,
+        gestureHandling: fullScreen ? 'greedy' : 'cooperative',
+        zoomControl: true,
+      });
+      mapObj.current = map;
+      setLoading(false);
 
-    // Marqueur collecte (vert)
-    new window.google.maps.Marker({
-      position: pickup,
-      map,
-      icon: {
-        path: window.google.maps.SymbolPath.CIRCLE,
-        scale: 10,
-        fillColor: '#22c55e',
-        fillOpacity: 1,
-        strokeColor: '#fff',
-        strokeWeight: 2,
-      },
-      title: pickup.label,
-    });
+      new window.google.maps.Marker({
+        position: pickup,
+        map,
+        icon: {
+          path: window.google.maps.SymbolPath.CIRCLE,
+          scale: 10,
+          fillColor: '#22c55e',
+          fillOpacity: 1,
+          strokeColor: '#fff',
+          strokeWeight: 2,
+        },
+        title: pickup.label,
+      });
 
-    // Marqueur livraison (or)
-    new window.google.maps.Marker({
-      position: delivery,
-      map,
-      icon: {
-        path: window.google.maps.SymbolPath.CIRCLE,
-        scale: 10,
-        fillColor: '#C8A04A',
-        fillOpacity: 1,
-        strokeColor: '#fff',
-        strokeWeight: 2,
-      },
-      title: delivery.label,
-    });
+      new window.google.maps.Marker({
+        position: delivery,
+        map,
+        icon: {
+          path: window.google.maps.SymbolPath.CIRCLE,
+          scale: 10,
+          fillColor: '#B8860B',
+          fillOpacity: 1,
+          strokeColor: '#fff',
+          strokeWeight: 2,
+        },
+        title: delivery.label,
+      });
 
-    // Marqueur livreur (animated)
-    courierMarker.current = new window.google.maps.Marker({
-      position: courierPos ?? pickup,
-      map,
-      icon: {
-        url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
-            <circle cx="20" cy="20" r="18" fill="#22c55e" stroke="white" stroke-width="3"/>
-            <path d="M11 25a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm18 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-16-6h6l3-6 3 6h6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/
-          </svg>
-        `),
-        scaledSize: new window.google.maps.Size(40, 40),
-        anchor: new window.google.maps.Point(20, 20),
-      },
-      title: courierName,
-      zIndex: 999,
-    });
+      courierMarker.current = new window.google.maps.Marker({
+        position: courierPos ?? pickup,
+        map,
+        icon: {
+          url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="18" fill="#22c55e" stroke="white" stroke-width="3"/>
+              <path d="M11 25a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm18 0a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-16-6h6l3-6 3 6h6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          `),
+          scaledSize: new window.google.maps.Size(40, 40),
+          anchor: new window.google.maps.Point(20, 20),
+        },
+        title: courierName,
+        zIndex: 999,
+      });
 
-    // Calculer itinéraire + récupérer les points pour animation
-    const svc      = new window.google.maps.DirectionsService();
-    const renderer = new window.google.maps.DirectionsRenderer({
-      map,
-      suppressMarkers: true,
-      polylineOptions: {
-        strokeColor: '#C8A04A',
-        strokeWeight: 4,
-        strokeOpacity: 0.7,
-      },
-    });
+      const svc      = new window.google.maps.DirectionsService();
+      const renderer = new window.google.maps.DirectionsRenderer({
+        map,
+        suppressMarkers: true,
+        polylineOptions: {
+          strokeColor: '#B8860B',
+          strokeWeight: 4,
+          strokeOpacity: 0.8,
+        },
+      });
 
-    svc.route({
-      origin: pickup,
-      destination: delivery,
-      travelMode: window.google.maps.TravelMode.DRIVING,
-    }, (result, status) => {
-      if (status === 'OK' && result) {
-        renderer.setDirections(result);
-        // Extraire tous les points de la route
-        const path = result.routes[0].overview_path;
-        routePoints.current = path;
-        setLive(true);
-        startAnimation(map);
-      }
-    });
+      svc.route({
+        origin: pickup,
+        destination: delivery,
+        travelMode: window.google.maps.TravelMode.DRIVING,
+      }, (result, status) => {
+        if (status === 'OK' && result) {
+          renderer.setDirections(result);
+          const path = result.routes[0].overview_path;
+          routePoints.current = path;
+          setLive(true);
+          startAnimation(map);
+        }
+      });
+    } catch (e) {
+      setError('Erreur lors du chargement de la carte');
+      setLoading(false);
+    }
   };
 
   const startAnimation = (map: google.maps.Map) => {
-    const SPEED = 0.0008; // vitesse de déplacement simulé
+    const SPEED = 0.0008;
 
     const animate = () => {
       progress.current = (progress.current + SPEED) % 1;
@@ -155,12 +158,21 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
   };
 
   useEffect(() => {
+    if (!API_KEY) {
+      setError('Clé API Google Maps manquante');
+      setLoading(false);
+      return;
+    }
+
     const start = () => initMap();
 
     if (window.google?.maps) { start(); return; }
 
     const existing = document.getElementById('gmaps-script');
-    if (existing) { existing.addEventListener('load', start); return; }
+    if (existing) {
+      existing.addEventListener('load', start);
+      return;
+    }
 
     const script = document.createElement('script');
     script.id = 'gmaps-script';
@@ -168,6 +180,10 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
     script.async = true;
     script.defer = true;
     script.onload = start;
+    script.onerror = () => {
+      setError('Impossible de charger Google Maps. Vérifiez la clé API et que l\'API Maps JavaScript est activée dans Google Cloud Console.');
+      setLoading(false);
+    };
     document.head.appendChild(script);
 
     return () => {
@@ -175,9 +191,65 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
     };
   }, []);
 
+  const fallback = (message: string) => (
+    <div style={{
+      width: '100%',
+      height: fullScreen ? '100%' : 260,
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: '#F7F7F7',
+      borderRadius: fullScreen ? 0 : 16,
+      gap: 12,
+      padding: 24,
+    }}>
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#B8860B" strokeWidth="1.5">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+        <circle cx="12" cy="9" r="2.5" />
+      </svg>
+      <p style={{ color: '#555', fontSize: 13, textAlign: 'center', margin: 0, maxWidth: 280 }}>{message}</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, width: '100%', maxWidth: 280 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
+          <span style={{ width: 8, height: 8, borderRadius: 4, background: '#22c55e', flexShrink: 0 }} />
+          <span style={{ color: '#1A1A1A' }}>{pickup.label}</span>
+        </div>
+        <div style={{ width: 1, height: 12, background: '#DDD', marginLeft: 3.5 }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
+          <span style={{ width: 8, height: 8, borderRadius: 4, background: '#B8860B', flexShrink: 0 }} />
+          <span style={{ color: '#1A1A1A' }}>{delivery.label}</span>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (error) {
+    if (fullScreen) {
+      return (
+        <div className="fixed inset-0 z-0">
+          {fallback(error)}
+        </div>
+      );
+    }
+    return fallback(error);
+  }
+
   if (fullScreen) {
     return (
       <div className="fixed inset-0 z-0">
+        {loading && (
+          <div style={{
+            position: 'absolute', inset: 0, zIndex: 1,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: '#F7F7F7',
+          }}>
+            <div style={{
+              width: 32, height: 32, border: '3px solid #EBEBEB', borderTopColor: '#B8860B',
+              borderRadius: '50%', animation: 'spin 0.8s linear infinite',
+            }} />
+            <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
+          </div>
+        )}
         <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
       </div>
     );
@@ -185,9 +257,21 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
 
   return (
     <div className="relative w-full" style={{ height: 260 }}>
+      {loading && (
+        <div style={{
+          position: 'absolute', inset: 0, zIndex: 1, borderRadius: 16,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          background: '#F7F7F7',
+        }}>
+          <div style={{
+            width: 24, height: 24, border: '3px solid #EBEBEB', borderTopColor: '#B8860B',
+            borderRadius: '50%', animation: 'spin 0.8s linear infinite',
+          }} />
+          <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
+        </div>
+      )}
       <div ref={mapRef} style={{ width: '100%', height: '100%', borderRadius: 16 }} />
 
-      {/* Badge live */}
       {live && (
         <div className="absolute top-3 left-3 bg-green-500/90 backdrop-blur rounded-full px-3 py-1.5 flex items-center gap-1.5 pointer-events-none">
           <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
@@ -195,22 +279,17 @@ export function TrackingMap({ pickup, delivery, courierPos, courierName = 'Livre
         </div>
       )}
 
-      {/* ETA */}
       {eta && (
-        <div className="absolute top-3 right-3 bg-sav-bg/90 backdrop-blur rounded-xl px-3 py-2 pointer-events-none text-right">
+        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur rounded-xl px-3 py-2 pointer-events-none text-right">
           <p className="text-xs text-sav-text-muted">Arrivée estimée</p>
           <p className="text-sm font-black text-sav-gold">{eta}</p>
         </div>
       )}
 
-      {/* Légende */}
       <div className="absolute bottom-3 left-3 right-3 flex justify-center gap-4 pointer-events-none">
-        <div className="bg-sav-bg/85 backdrop-blur rounded-full px-4 py-1.5 flex gap-4">
+        <div className="bg-white/85 backdrop-blur rounded-full px-4 py-1.5 flex gap-4">
           <span className="text-xs text-sav-text-muted flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-green-400 inline-block" /> Collecte
-          </span>
-          <span className="text-xs text-sav-text-muted flex items-center gap-1.5">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="inline-block"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h3"/></svg> {courierName}
           </span>
           <span className="text-xs text-sav-text-muted flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-sav-gold inline-block" /> Livraison
