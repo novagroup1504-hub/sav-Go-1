@@ -28,12 +28,12 @@ export default function ProfilPage() {
   if (!user) return null;
 
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-screen pb-28">
       <div className="px-5 pt-14 pb-6 border-b border-sav-border">
         <h1 className="text-xl font-bold text-sav-text">Mon profil</h1>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-6 space-y-6">
+      <div className="px-5 py-6 space-y-6">
         {/* Avatar + identité */}
         <div className="flex flex-col items-center gap-3 py-4">
           <div className="w-20 h-20 rounded-full bg-sav-gold/20 border-2 border-sav-gold/40 flex items-center justify-center text-3xl font-black text-sav-gold">
