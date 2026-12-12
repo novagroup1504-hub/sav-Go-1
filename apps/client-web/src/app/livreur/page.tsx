@@ -66,9 +66,14 @@ export default function LivreurHomePage() {
       {/* Header */}
       <div className="px-5 pt-14 pb-5 bg-gradient-to-b from-sav-surface to-sav-bg border-b border-sav-border">
         <div className="flex items-center justify-between mb-4">
-          <div>
-            <p className="text-sav-text-muted text-sm">Bonjour</p>
-            <h1 className="text-xl font-bold text-sav-text">{user.prenom} {user.nom}</h1>
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-sav-gold/15 border border-sav-gold/30 flex items-center justify-center">
+              <Bike size={20} className="text-sav-gold" />
+            </div>
+            <div>
+              <p className="text-sav-text-muted text-sm">Bonjour</p>
+              <h1 className="text-xl font-bold text-sav-text">{user.prenom} {user.nom}</h1>
+            </div>
           </div>
           <span className={cn(
             'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold',

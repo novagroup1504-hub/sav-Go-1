@@ -90,7 +90,7 @@ export default function CommanderPage() {
     : null;
 
   return (
-    <main className="min-h-dvh pb-24">
+    <main className="min-h-dvh pb-40" style={{ WebkitOverflowScrolling: 'touch' }}>
       {/* Header */}
       <div className="px-5 pt-14 pb-4 border-b border-sav-border">
         <BackButton href="/client" />
