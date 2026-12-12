@@ -20,13 +20,13 @@ export default function GainsPage() {
   const todayGains = weekly[weekly.length - 1].gains;
 
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-screen pb-28">
       <div className="px-5 pt-14 pb-5 border-b border-sav-border">
         <h1 className="text-xl font-bold text-sav-text">Mes gains</h1>
         <p className="text-sav-text-muted text-xs mt-0.5">Cette semaine</p>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+      <div className="px-5 py-5 space-y-5">
         {/* KPIs */}
         <div className="grid grid-cols-2 gap-3">
           <div className="bg-sav-gold/5 border border-sav-gold/30 rounded-2xl p-4 text-center">

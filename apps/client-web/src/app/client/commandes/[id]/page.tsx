@@ -25,7 +25,7 @@ const mockOrder = {
 
 export default function CommandeDetailPage() {
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-screen pb-28">
       <div className="px-5 pt-14 pb-4 border-b border-sav-border">
         <Link href="/client/commandes" className="text-sav-text-muted text-sm">← Retour</Link>
         <div className="mt-3 flex items-center justify-between">
@@ -39,7 +39,7 @@ export default function CommandeDetailPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4">
+      <div className="px-5 py-5 space-y-4">
         {/* Itinéraire */}
         <div className="bg-sav-surface border border-sav-border rounded-2xl p-4">
           <h2 className="text-xs font-semibold text-sav-text-secondary uppercase tracking-wider mb-3">Itinéraire</h2>

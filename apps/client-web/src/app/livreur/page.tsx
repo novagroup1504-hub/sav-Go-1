@@ -62,7 +62,7 @@ export default function LivreurHomePage() {
   if (!user) return null;
 
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-screen pb-28">
       {/* Header */}
       <div className="px-5 pt-14 pb-5 bg-gradient-to-b from-sav-surface to-sav-bg border-b border-sav-border">
         <div className="flex items-center justify-between mb-4">
@@ -97,7 +97,7 @@ export default function LivreurHomePage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-6 space-y-6">
+      <div className="px-5 py-6 space-y-6">
 
         {/* État : en attente de validation */}
         {viewState === 'pending_validation' && (

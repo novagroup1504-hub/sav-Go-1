@@ -26,7 +26,7 @@ export default function ClientHomePage() {
   const greeting = new Date().getHours() < 12 ? 'Bonjour' : new Date().getHours() < 18 ? 'Bon après-midi' : 'Bonsoir';
 
   return (
-    <main className="flex-1 flex flex-col bg-sav-bg min-h-dvh">
+    <main className="bg-sav-bg min-h-screen pb-28">
 
       {/* ── Header ── */}
       <div className="px-5 pt-12 pb-6">

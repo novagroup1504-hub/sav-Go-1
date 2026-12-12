@@ -75,7 +75,7 @@ export default function MissionPage() {
   }
 
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-screen pb-28">
       {/* Header */}
       <div className="px-5 pt-14 pb-4 border-b border-sav-border">
         <div className="flex items-center justify-between mb-1">
@@ -106,7 +106,7 @@ export default function MissionPage() {
         </p>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4">
+      <div className="px-5 py-5 space-y-4">
         {/* Adresses */}
         <div className="bg-sav-surface border border-sav-border rounded-2xl p-4 space-y-4">
           {/* Collecte */}

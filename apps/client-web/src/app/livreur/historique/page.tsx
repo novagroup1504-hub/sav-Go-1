@@ -16,7 +16,7 @@ export default function HistoriquePage() {
   const totalLivrees = missions.filter(m => m.status === 'delivered').length;
 
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-screen pb-28">
       <div className="px-5 pt-14 pb-5 border-b border-sav-border">
         <h1 className="text-xl font-bold text-sav-text">Mes missions</h1>
         <p className="text-sav-text-muted text-xs mt-0.5">{missions.length} missions au total</p>
@@ -35,7 +35,7 @@ export default function HistoriquePage() {
       </div>
 
       {/* Liste */}
-      <div className="flex-1 overflow-y-auto px-5 pb-5 space-y-2.5">
+      <div className="px-5 pb-5 space-y-2.5">
         {missions.map((m) => (
           <div key={m.id} className="flex items-center gap-3 bg-sav-surface border border-sav-border rounded-xl p-3.5">
             <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${

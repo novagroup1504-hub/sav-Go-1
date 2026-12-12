@@ -21,7 +21,7 @@ export default function NotificationsPage() {
   const unread = NOTIFS.filter(n => !n.read).length;
 
   return (
-    <main className="flex-1 flex flex-col">
+    <main className="min-h-screen pb-28">
       <div className="px-5 pt-14 pb-5 border-b border-sav-border">
         <div className="flex items-center justify-between">
           <div>
@@ -34,7 +34,7 @@ export default function NotificationsPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div>
         {NOTIFS.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full gap-3 px-10 text-center">
             <Bell size={48} className="text-sav-text-muted" />
